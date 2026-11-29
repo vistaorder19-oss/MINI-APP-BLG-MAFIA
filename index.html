@@ -922,18 +922,21 @@ const TELEGRAM = "https://t.me/blgindustry1";
     const nameElement =
         document.getElementById("telegram-name");
 
-    if (user) {
+if (user) {
 
-        nameElement.textContent = user.username
-            ? "@" + user.username
-            : (user.first_name || "VISITEUR");
+    const nomComplet = [
+        user.first_name,
+        user.last_name
+    ].filter(Boolean).join(" ");
 
-    } else {
+    nameElement.textContent = nomComplet || user.username || "VISITEUR";
 
-        nameElement.textContent =
-            "SUR DBZ SOCIAL CLUB 19";
+} else {
 
-    }
+    nameElement.textContent =
+        "SUR DBZ SOCIAL CLUB 19";
+
+}
 
 })();
 
